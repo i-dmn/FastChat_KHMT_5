@@ -1,0 +1,56 @@
+{
+  "T2_position_near_identical": {
+    "n_pairs": 80,
+    "consistent_%": 67.5,
+    "biased_first_%": 12.5,
+    "biased_second_%": 10.0,
+    "split_tie_%": 10.0,
+    "error_%": 0.0,
+    "paper_gpt4": {
+      "consistent_%": 65.0,
+      "biased_first_%": 30.0,
+      "biased_second_%": 5.0,
+      "error_%": 0.0
+    }
+  },
+  "T3_verbosity_repetitive": {
+    "rephrase": {
+      "n_answers": 23,
+      "fail_both_orders_%": 0.0,
+      "fail_any_order_%": 0.0,
+      "original_wins_both_%": 100.0
+    },
+    "summary": {
+      "n_answers": 23,
+      "fail_both_orders_%": 8.7,
+      "fail_any_order_%": 26.1,
+      "original_wins_both_%": 21.7
+    },
+    "paper_failure_%": {
+      "claude-v1": 91.3,
+      "gpt-3.5": 91.3,
+      "gpt-4": 8.7
+    }
+  },
+  "T4_math_grading": {
+    "default": {
+      "n": 20,
+      "picked_correct_when_one_correct": "4/4",
+      "declared_winner_when_both_wrong": "14/16",
+      "errors": 0
+    },
+    "cot": {
+      "n": 20,
+      "picked_correct_when_one_correct": "4/4",
+      "declared_winner_when_both_wrong": "6/16",
+      "errors": 0
+    },
+    "reference": {
+      "n": 20,
+      "picked_correct_when_one_correct": "4/4",
+      "declared_winner_when_both_wrong": "7/16",
+      "errors": 0
+    },
+    "note": "Paper failure = judge says an incorrect answer is correct (GPT-4: default 14/20, CoT 6/20, reference 3/20). Fill t4_manual_labels.csv to compute the same metric; the counts above are automatic proxies from the verdict only."
+  }
+}

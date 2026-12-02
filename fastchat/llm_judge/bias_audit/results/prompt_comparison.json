@@ -1,0 +1,165 @@
+{
+  "gpt-4": {
+    "n_rows": 800,
+    "error_rows": 0,
+    "consistency_pct": 81.0,
+    "cons_breakdown_pct": {
+      "consistent": 81.0,
+      "split_tie": 8.2,
+      "bias_first": 6.1,
+      "bias_second": 4.6
+    },
+    "winrate_adjusted": {
+      "gpt-4": 0.825,
+      "claude-v1": 0.65,
+      "vicuna-13b-v1.3": 0.375,
+      "guanaco-33b": 0.406,
+      "alpaca-13b": 0.119
+    },
+    "win_tie_loss": {
+      "gpt-4": [
+        111,
+        42,
+        7
+      ],
+      "claude-v1": [
+        75,
+        58,
+        27
+      ],
+      "vicuna-13b-v1.3": [
+        33,
+        54,
+        73
+      ],
+      "guanaco-33b": [
+        42,
+        46,
+        72
+      ],
+      "alpaca-13b": [
+        8,
+        22,
+        130
+      ]
+    },
+    "gamma": [
+      0.986,
+      0.36,
+      1.656
+    ]
+  },
+  "gpt-6-luna-antiverbosity": {
+    "n_rows": 800,
+    "error_rows": 24,
+    "consistency_pct": 88.3,
+    "cons_breakdown_pct": {
+      "consistent": 88.3,
+      "bias_first": 5.4,
+      "bias_second": 3.7,
+      "split_tie": 2.6
+    },
+    "winrate_adjusted": {
+      "gpt-4": 0.721,
+      "claude-v1": 0.513,
+      "vicuna-13b-v1.3": 0.294,
+      "guanaco-33b": 0.235,
+      "alpaca-13b": 0.152
+    },
+    "win_tie_loss": {
+      "gpt-4": [
+        94,
+        34,
+        26
+      ],
+      "claude-v1": [
+        68,
+        22,
+        64
+      ],
+      "vicuna-13b-v1.3": [
+        33,
+        27,
+        98
+      ],
+      "guanaco-33b": [
+        26,
+        21,
+        108
+      ],
+      "alpaca-13b": [
+        16,
+        15,
+        124
+      ]
+    },
+    "gamma": [
+      -0.577,
+      -1.188,
+      0.042
+    ],
+    "agree_with_gpt4": {
+      "S1": 59.0,
+      "n_S1": 776,
+      "S2": 78.1,
+      "n_S2": 506
+    }
+  },
+  "gpt-6-luna": {
+    "n_rows": 800,
+    "error_rows": 4,
+    "consistency_pct": 79.6,
+    "cons_breakdown_pct": {
+      "consistent": 79.6,
+      "bias_first": 9.5,
+      "split_tie": 6.8,
+      "bias_second": 4.0
+    },
+    "winrate_adjusted": {
+      "gpt-4": 0.734,
+      "claude-v1": 0.572,
+      "vicuna-13b-v1.3": 0.308,
+      "guanaco-33b": 0.261,
+      "alpaca-13b": 0.154
+    },
+    "win_tie_loss": {
+      "gpt-4": [
+        91,
+        53,
+        16
+      ],
+      "claude-v1": [
+        61,
+        60,
+        38
+      ],
+      "vicuna-13b-v1.3": [
+        27,
+        44,
+        88
+      ],
+      "guanaco-33b": [
+        22,
+        39,
+        98
+      ],
+      "alpaca-13b": [
+        8,
+        33,
+        118
+      ]
+    },
+    "gamma": [
+      -0.281,
+      -0.757,
+      0.283
+    ],
+    "agree_with_gpt4": {
+      "S1": 63.2,
+      "n_S1": 796,
+      "S2": 83.8,
+      "n_S2": 462
+    }
+  },
+  "luna_runs_same_final_pct": 73.3
+}

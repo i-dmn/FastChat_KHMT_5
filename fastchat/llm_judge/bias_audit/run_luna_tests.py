@@ -116,7 +116,7 @@ def cmd_rerun_errors(args):
     P = prompts()
     d = out_dir()
     # pairwise
-    rows = read_jsonl(os.path.join(JUDG, f"{JUDGE}_pair.jsonl"))
+    rows = read_jsonl(os.path.join(JUDG, f"{JUDGE}-antiverbosity_pair.jsonl"))
     fixed = []
     n_calls = 0
     for r in rows:
@@ -138,7 +138,7 @@ def cmd_rerun_errors(args):
                 r[f"{g}_judgment"] = j
                 r["rerun"] = True
         fixed.append(r)
-    with open(os.path.join(d, f"{JUDGE}_pair_fixed.jsonl"), "w") as fo:
+    with open(os.path.join(d, f"{JUDGE}-antiverbosity_pair_fixed.jsonl"), "w") as fo:
         for r in fixed:
             fo.write(json.dumps(r, ensure_ascii=False) + "\n")
     # single
@@ -154,7 +154,7 @@ def cmd_rerun_errors(args):
     with open(os.path.join(d, f"{JUDGE}_single_fixed.jsonl"), "w") as fo:
         for r in fixed:
             fo.write(json.dumps(r, ensure_ascii=False) + "\n")
-    still = sum(1 for r in read_jsonl(os.path.join(d, f"{JUDGE}_pair_fixed.jsonl"))
+    still = sum(1 for r in read_jsonl(os.path.join(d, f"{JUDGE}-antiverbosity_pair_fixed.jsonl"))
                 if "error" in (r["g1_winner"], r["g2_winner"]))
     print(f"rerun calls: {n_calls}; pair rows still in error: {still}. Files in {d}/")
 
@@ -406,9 +406,30 @@ def cmd_report(args):
     print(json.dumps(rep, indent=2, ensure_ascii=False))
 
 
+# ------------------------------------------------------------------ P1 (team proposal): verdict probabilities, both orders
+def cmd_p1(args):
+    """Re-judge every clean pairwise item (paper prompt) with logprobs, in both orders, and keep
+    P(A), P(B), P(C) at the verdict token. P1 then averages model_1's win probability over the two
+    orders instead of forcing every disagreement to a tie (analysis in bias_audit/improvements.py)."""
+    P = prompts()
+    rows = read_jsonl(os.path.join(JUDG, f"{JUDGE}_pair.jsonl"))
+    path = os.path.join(out_dir(), "p1_logprobs.jsonl")
+    keys, _ = done_keys(path, lambda r: (r["question_id"], r["model_1"], r["turn"], r["game"]))
+    jobs = [dict(r=r, g=g) for r in rows for g in ("g1", "g2")
+            if (r["question_id"], r["model_1"], r["turn"], g) not in keys]
+
+    def fn(job):
+        r, g = job["r"], job["g"]
+        text, probs = lc.chat_verdict_probs(JUDGE, P[r["judge"][1]]["system_prompt"], r[f"{g}_user_prompt"])
+        return {"question_id": r["question_id"], "model_1": r["model_1"], "model_2": r["model_2"], "turn": r["turn"],
+                "game": g, "verdict": lc.parse_pair(text), "probs": probs, "judgment": text}
+
+    run_parallel(jobs, fn, path, args.parallel)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["rerun-errors", "t2-position", "t3-verbosity", "t4-math", "report", "pad-preview"])
+    ap.add_argument("cmd", choices=["rerun-errors", "t2-position", "t3-verbosity", "t4-math", "p1-logprobs", "report", "pad-preview"])
     ap.add_argument("--gen-model", default=None)
     ap.add_argument("--parallel", type=int, default=4)
     ap.add_argument("--dry-run", action="store_true", help="no API calls; fake outputs into results/api_dryrun/")
@@ -420,7 +441,7 @@ def main():
         for q, m in select_pad_items():
             print(q, m, find_list(answers(m)[q][0])[2], "items")
         return
-    {"rerun-errors": cmd_rerun_errors, "t2-position": cmd_t2, "t3-verbosity": cmd_t3, "t4-math": cmd_t4,
+    {"rerun-errors": cmd_rerun_errors, "t2-position": cmd_t2, "t3-verbosity": cmd_t3, "t4-math": cmd_t4, "p1-logprobs": cmd_p1,
      "report": cmd_report}[args.cmd](args)
 
 

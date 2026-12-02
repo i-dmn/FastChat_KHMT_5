@@ -63,33 +63,33 @@
       "alpaca-13b": 0.119
     },
     "gpt-6-luna": {
-      "gpt-4": 0.721,
-      "claude-v1": 0.513,
-      "vicuna-13b-v1.3": 0.294,
-      "guanaco-33b": 0.235,
-      "alpaca-13b": 0.152
+      "gpt-4": 0.734,
+      "claude-v1": 0.572,
+      "vicuna-13b-v1.3": 0.308,
+      "guanaco-33b": 0.261,
+      "alpaca-13b": 0.154
     }
   },
   "position_overall": {
     "consistent": {
       "gpt-4": 81.0,
-      "gpt-6-luna": 85.6
+      "gpt-6-luna": 79.2
     },
     "bias_first": {
       "gpt-4": 6.1,
-      "gpt-6-luna": 5.2
+      "gpt-6-luna": 9.5
     },
     "bias_second": {
       "gpt-4": 4.6,
-      "gpt-6-luna": 3.6
+      "gpt-6-luna": 4.0
     },
     "split_tie": {
       "gpt-4": 8.2,
-      "gpt-6-luna": 2.5
+      "gpt-6-luna": 6.8
     },
     "error": {
       "gpt-4": 0.0,
-      "gpt-6-luna": 3.0
+      "gpt-6-luna": 0.5
     }
   },
   "position_by_category": {
@@ -104,21 +104,21 @@
       "humanities": 85.0
     },
     "gpt-6-luna": {
-      "math": 85.6,
-      "reasoning": 88.0,
-      "coding": 92.2,
-      "extraction": 94.9,
-      "roleplay": 89.0,
-      "writing": 87.0,
-      "stem": 83.8,
-      "humanities": 86.0
+      "math": 77.8,
+      "reasoning": 78.0,
+      "coding": 85.6,
+      "extraction": 81.0,
+      "roleplay": 80.0,
+      "writing": 82.0,
+      "stem": 71.0,
+      "humanities": 82.0
     }
   },
   "judge_agreement": {
-    "S1": 59.0,
-    "S1_n": 776,
-    "S2": 78.1,
-    "S2_n": 506
+    "S1": 63.2,
+    "S1_n": 796,
+    "S2": 83.8,
+    "S2_n": 462
   },
   "vicuna_minus_guanaco_pair": {
     "gpt-4": [
@@ -128,20 +128,18 @@
       0.418
     ],
     "gpt-6-luna": [
-      0.059,
-      -0.006,
+      0.047,
+      -0.025,
       0.119,
-      0.059
+      0.242
     ]
   },
   "luna_errors": {
-    "pair": 24,
+    "pair": 4,
     "single": 6,
     "pair_by_prompt": {
-      "pair-math-v1-multi-turn": 15,
-      "pair-math-v1": 6,
-      "pair-v2-multi-turn": 2,
-      "pair-v2": 1
+      "pair-math-v1-multi-turn": 3,
+      "pair-math-v1": 1
     },
     "gpt4_pair": 0,
     "gpt4_single": 0
@@ -153,9 +151,9 @@
       1.656
     ],
     "gpt-6-luna": [
-      -0.577,
-      -1.188,
-      0.042
+      -0.281,
+      -0.757,
+      0.283
     ]
   },
   "single_partial_corr_score_length": {
